@@ -1,0 +1,22 @@
+{
+  "name": "Chris Albon - Data Science, Machine Learning, and AI",
+  "short_name": "Data Science Notes",
+  "description": "Comprehensive notes on data science, machine learning, AI, Python, R, statistics, mathematics, and more",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff3730",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["education", "reference", "productivity"],
+  "lang": "en-US",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false
+}

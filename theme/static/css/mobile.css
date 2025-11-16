@@ -1,0 +1,201 @@
+/* Mobile-First Responsive Improvements and Touch Optimization */
+
+/* Touch-friendly tap targets (minimum 44x44px) */
+@media (max-width: 768px) {
+    /* Navbar improvements */
+    .navbar-nav > li > a {
+        padding: 15px 20px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 12px;
+    }
+
+    /* Search input */
+    .search-query {
+        min-height: 44px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    /* Dark mode toggle - larger on mobile */
+    .dark-mode-toggle {
+        width: 60px;
+        height: 60px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 28px;
+    }
+
+    /* Dropdown menu items */
+    .dropdown-menu > li > a {
+        padding: 12px 20px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Links in content */
+    main a {
+        padding: 2px 0;
+        display: inline-block;
+        min-height: 24px;
+    }
+
+    /* Tables - make scrollable on mobile */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Code blocks - horizontal scroll */
+    pre {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+
+    /* Images - responsive */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Reduce padding on small screens */
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Typography adjustments */
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    /* Footer padding */
+    .footer {
+        padding: 20px 10px;
+    }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 95%;
+    }
+
+    .dark-mode-toggle {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+    .navbar-fixed-top {
+        position: relative;
+    }
+
+    .dark-mode-toggle {
+        width: 50px;
+        height: 50px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) {
+    .dark-mode-toggle:hover {
+        transform: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper borders */
+    pre {
+        border-width: 0.5px;
+    }
+}
+
+/* Reduce animations on mobile for better performance */
+@media (max-width: 768px) {
+    * {
+        animation-duration: 0.1s !important;
+        transition-duration: 0.1s !important;
+    }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+    /* iOS Safari input zoom fix */
+    input, textarea, select {
+        font-size: 16px;
+    }
+
+    /* iOS rubber-band scrolling */
+    body {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Android specific fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    select, textarea, input {
+        font-size: 16px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .footer,
+    .dark-mode-toggle,
+    .search-query {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+
+    pre, code {
+        border: 1px solid #999;
+        page-break-inside: avoid;
+    }
+
+    h1, h2, h3 {
+        page-break-after: avoid;
+    }
+}

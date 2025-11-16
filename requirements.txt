@@ -1,0 +1,27 @@
+# Core Pelican Dependencies
+pelican>=4.8.0,<5.0.0
+markdown>=3.4.0,<4.0.0
+
+# Jupyter Notebook Support
+jupyter>=1.0.0
+nbconvert>=7.0.0
+ipython>=8.0.0
+
+# Web Scraping & Parsing (for content)
+beautifulsoup4>=4.11.0
+lxml>=4.9.0
+
+# Deployment Tools
+fabric>=3.0.0
+ghp-import>=2.1.0
+
+# Development Tools
+invoke>=2.0.0
+watchdog>=3.0.0
+
+# Syntax Highlighting
+Pygments>=2.14.0
+
+# Additional Utilities
+python-dateutil>=2.8.0
+pytz>=2023.3

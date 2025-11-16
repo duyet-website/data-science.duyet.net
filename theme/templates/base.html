@@ -7,14 +7,46 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="Data Science for Political and Social Phenomena">
-    <meta name="author" content="Chris Albon">
+    <meta name="description" content="{% block description %}{{ SITENAME }} - Comprehensive notes on data science, machine learning, AI, Python, R, statistics, mathematics, and more. Code examples and tutorials for data analysis.{% endblock %}">
+    <meta name="author" content="{{ AUTHOR }}">
+    <meta name="keywords" content="data science, machine learning, artificial intelligence, python, r, statistics, data analysis, kaggle, jupyter">
+
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <link rel="canonical" href="{{ SITEURL }}{% if article %}{{ article.url }}{% elif page %}{{ page.url }}{% endif %}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ SITEURL }}{% if article %}{{ article.url }}{% elif page %}{{ page.url }}{% endif %}">
+    <meta property="og:title" content="{% if article %}{{ article.title }}{% elif page %}{{ page.title }}{% else %}{{ SITENAME }}{% endif %}">
+    <meta property="og:description" content="{% if article and article.summary %}{{ article.summary|striptags }}{% elif page and page.summary %}{{ page.summary|striptags }}{% else %}{{ SITENAME }} - Comprehensive notes on data science, machine learning, AI, Python, R, statistics, mathematics, and more.{% endif %}">
+    <meta property="og:site_name" content="{{ SITENAME }}">
+    {% if article and article.locale_date %}
+    <meta property="article:published_time" content="{{ article.locale_date }}">
+    {% endif %}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ SITEURL }}{% if article %}{{ article.url }}{% elif page %}{{ page.url }}{% endif %}">
+    <meta name="twitter:title" content="{% if article %}{{ article.title }}{% elif page %}{{ page.title }}{% else %}{{ SITENAME }}{% endif %}">
+    <meta name="twitter:description" content="{% if article and article.summary %}{{ article.summary|striptags }}{% elif page and page.summary %}{{ page.summary|striptags }}{% else %}{{ SITENAME }} - Comprehensive notes on data science, machine learning, AI, Python, R, statistics, mathematics, and more.{% endif %}">
+    <meta name="twitter:creator" content="@chrisalbon">
+
     <link rel="icon" href="../favicon.ico">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ SITEURL }}/manifest.json">
+    <meta name="theme-color" content="#ff3730">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Data Science Notes">
 
     <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
 
     <!-- JQuery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         window.jQuery || document.write('<script src="{{ SITEURL }}/theme/js/jquery.min.js"><\/script>')
     </script>
@@ -26,8 +58,20 @@
     <!-- Custom styles for this template -->
     <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/style.css" />
     <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/notebooks.css" />
+    <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/dark-mode.css" />
+    <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/mobile.css" />
     <link href='https://fonts.googleapis.com/css?family=PT+Serif:400,700|Roboto:400,500,700' rel='stylesheet' type='text/css'>
     {% block extra_css %}{% endblock %}
+
+    <!-- Dark mode initialization (inline to prevent flash) -->
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme-preference');
+            if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
@@ -47,16 +91,19 @@
 </head>
 
 <body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
 
-    <div class="navbar navbar-fixed-top">
+    <div class="navbar navbar-fixed-top" role="navigation">
         <div class="container">
             <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-label="Toggle navigation" aria-expanded="false" aria-controls="searchbar">
+                    <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="{{ SITEURL }}">Chris Albon</a>
+                <a class="navbar-brand" href="{{ SITEURL }}" aria-label="Home">Chris Albon</a>
             </div>
             <div class="navbar-collapse collapse" id="searchbar">
 
@@ -79,7 +126,7 @@
                             <li><a href="{{ SITEURL }}#R_Stats">R Stats</a></li>
                             <li><a href="{{ SITEURL }}#Regex">Regex</a></li>
                             <li><a href="{{ SITEURL }}#Bash">Bash</a></li>
-                            <li><a href="{{ SITEURL }}#Project_Juypter">Project Juypter</a></li>
+                            <li><a href="{{ SITEURL }}#Project_Jupyter">Project Jupyter</a></li>
                             <li><a href="{{ SITEURL }}#SQL">SQL</a></li>
                             <li><a href="{{ SITEURL }}#Mathematics">Mathematics</a></li>
                             <li><a href="{{ SITEURL }}#Javascript">Javascript</a></li>
@@ -111,11 +158,11 @@
 
                 </ul>
 
-                <form class="navbar-form" action="{{ SITEURL }}/search.html" onsubmit="return validateForm(this.elements['q'].value);">
+                <form class="navbar-form" action="{{ SITEURL }}/search.html" onsubmit="return validateForm(this.elements['q'].value);" role="search" aria-label="Site search">
                     <div class="form-group" style="display:inline;">
                         <div class="input-group" style="display:table;">
-                            <span class="input-group-addon" style="width:1%;"><span class="glyphicon glyphicon-search"></span></span>
-                            <input class="form-control search-query" name="q" id="tipue_search_input" placeholder="e.g. scikit KNN, pandas merge" required autocomplete="off" type="text">
+                            <span class="input-group-addon" style="width:1%;" aria-hidden="true"><span class="glyphicon glyphicon-search"></span></span>
+                            <input class="form-control search-query" name="q" id="tipue_search_input" placeholder="e.g. scikit KNN, pandas merge" required autocomplete="off" type="text" aria-label="Search articles">
                         </div>
                     </div>
                 </form>
@@ -128,11 +175,11 @@
 
 
     <!-- end of header section -->
-    <div class="container">
+    <main id="main-content" class="container" role="main">
         {% block content %} {% endblock %}
-    </div>
+    </main>
     <!-- start of footer section -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
             <p class="text-muted">
                 <center>This project contains {{articles|length}} pages and is available on <a href="https://github.com/chrisalbon/notes_on_data_science_machine_learning_and_artificial_intelligence">GitHub</a>.
@@ -149,22 +196,13 @@
         $( ".hll, .n, .c, .err, .k, .o, .cm, .cp, .c1, .cs, .gd, .ge, .gr, .gh, .gi, .go, .gp, .gs, .gu, .gt, .kc, .kd, .kn, .kp, .kr, .kt, .m, .s, .na, .nb, .nc, .no, .nd, .ni, .ne, .nf, .nl, .nn, .nt, .nv, .ow, .w, .mf, .mh, .mi, .mo, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .bp, .vc, .vg, .vi, .il" ).parent( "pre" ).css( "border", "1px solid #DEDEDE" );
     </script>
 
-    <!-- Load Google Analytics -->
+    <!-- Google Analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-66582-32"></script>
     <script>
-        (function(i, s, o, g, r, a, m) {
-            i['GoogleAnalyticsObject'] = r;
-            i[r] = i[r] || function() {
-                (i[r].q = i[r].q || []).push(arguments)
-            }, i[r].l = 1 * new Date();
-            a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0];
-            a.async = 1;
-            a.src = g;
-            m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-        ga('create', 'UA-66582-32', 'auto');
-        ga('send', 'pageview');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-66582-32');
     </script>
     <!-- End of Google Analytics -->
 
@@ -174,6 +212,27 @@
     <script src="{{ SITEURL }}/theme/js/bootstrap.min.js"></script>
     <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
     <script src="{{ SITEURL }}/theme/js/ie10-viewport-bug-workaround.js"></script>
+    <!-- Dark mode toggle -->
+    <script src="{{ SITEURL }}/theme/js/dark-mode.js"></script>
+
+    <!-- Performance optimizations -->
+    <script src="{{ SITEURL }}/theme/js/performance.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('{{ SITEURL }}/theme/js/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registered:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+
     {% block extra_js %}{% endblock %}
 </body>
 

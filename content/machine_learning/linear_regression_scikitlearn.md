@@ -34,7 +34,7 @@ df = pd.read_csv('../data/simulated_data/battledeaths_n300_cor99.csv')
 
 # Shuffle the data's rows (This is only necessary because of the way I created
 # the data using DrawMyData. This would not normally be necessary with a real analysis).
-df = df.sample(frac=1) hi
+df = df.sample(frac=1)
 ```
 
 ## Explore Data

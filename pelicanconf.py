@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
-from __future__ import unicode_literals
 
 AUTHOR = 'Chris Albon'
 SITENAME = 'Chris Albon - Data Science, Machine Learning, and Artificial Intelligence'
@@ -28,7 +27,7 @@ DEFAULT_PAGINATION = False
 # Uncomment following line if you want document-relative URLs when developing
 RELATIVE_URLS = True
 
-STATIC_PATHS = ['images', 'extra/CNAME', 'extra/favicon.ico']
+STATIC_PATHS = ['images', 'extra/CNAME', 'extra/favicon.ico', 'extra/manifest.json']
 
 ARTICLE_URL = '{category}/{slug}.html'
 ARTICLE_SAVE_AS = '{category}/{slug}.html'
@@ -38,6 +37,7 @@ FEED_MAX_ITEMS = 10
 EXTRA_PATH_METADATA = {
     'extra/favicon.ico': {'path': 'favicon.ico'},
     'extra/CNAME': {'path': 'CNAME'},
+    'extra/manifest.json': {'path': 'manifest.json'},
 }
 
 ARTICLE_EXCLUDES = ['in_progress']

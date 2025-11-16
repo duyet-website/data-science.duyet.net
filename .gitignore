@@ -1,4 +1,3 @@
-
 ### macOS ###
 *.DS_Store
 .AppleDouble
@@ -22,3 +21,79 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+### Python ###
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+### Pelican ###
+output/
+*.pid
+srv.pid
+pelican.pid
+cache/
+__pycache__/
+
+### Jupyter ###
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IPython
+profile_default/
+ipython_config.py
+
+### Environment ###
+.env
+.env.local
+.env.*.local
+*.local
+
+### Logs ###
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+### Testing ###
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+### Build artifacts ###
+*.manifest
+*.spec
